@@ -6,6 +6,11 @@
 
 #include "SurfaceComposerClient.h"
 
+#include <android/rect.h>
+
+// Rect stores its four coordinates in ARect. Export the legacy data symbol for old blobs.
+extern "C" [[gnu::used]] const ARect kLegacyEmptyRect asm("_ZN7android4Rect10EMPTY_RECTE"){};
+
 extern "C" void*
 _ZN7android21SurfaceComposerClient13createSurfaceERKNS_7String8EjjiiRKNS_2spINS_7IBinderEEERKNS_3gui13LayerMetadataEPj(
         void* thisptr, const void* name, uint32_t w, uint32_t h, int32_t format, int32_t flags,
